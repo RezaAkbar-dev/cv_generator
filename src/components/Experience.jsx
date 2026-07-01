@@ -29,9 +29,9 @@ export default function Experience(){
         <div className="experience-info-class">
             <h2>Experience</h2>
             {isEditing ? (
-                <form onSubmit={handleEditing}>
+                <form onSubmit={handleEditing} className="form-group">
                     <div>
-                        <label>Company Name</label>
+                        <label>Company Name: </label>
                         <input 
                             type="text"
                             name="companyName" 
@@ -41,7 +41,7 @@ export default function Experience(){
                         />
                     </div>
                     <div>
-                        <label>Position Title</label>
+                        <label>Position Title: </label>
                         <input 
                             type="text"
                             name="positionTitle" 
@@ -51,7 +51,11 @@ export default function Experience(){
                         />
                     </div>
                     <div>
-                        <label>Date From</label>
+                        <label>Main Responbilities: </label>
+                        <textarea name="mainResponsibilities" rows='4' cols='20' placeholder="Tulis Main Respobilities" value={formData.mainResponsibilities} onChange={handleChange}></textarea>
+                    </div>
+                    <div>
+                        <label>Date From: </label>
                         <input 
                             type="date"
                             name="dateFrom" 
@@ -61,7 +65,7 @@ export default function Experience(){
                         />
                     </div>
                     <div>
-                        <label>Date Until</label>
+                        <label>Date Until: </label>
                         <input 
                             type="date"
                             name="dateUntil" 
@@ -77,9 +81,10 @@ export default function Experience(){
                 <div>
                 <p><strong>Company Name: </strong>{formData.companyName}</p>
                 <p><strong>Position Title: </strong>{formData.positionTitle}</p>
+                <p><strong>Main Responbilities: </strong>{formData.mainResponsibilities}</p>
                 <p><strong>Date From: </strong>{formData.dateFrom}</p>
                 <p><strong>Date Untill: </strong>{formData.dateUntil}</p>
-                <button onClick={handleEditing}>Edit</button>
+                <button onClick={handleEditing} className="edit-btn">Edit</button>
                 </div>
             ) }
         </div>

@@ -26,9 +26,9 @@ export default function GeneralInfo(){
             <div className='general-info-class'>
                 <h2>General Information</h2>
                 {isEditing ? (
-                <form onSubmit={handleEditing}>
+                <form onSubmit={handleEditing} className='form-group'>
                     <div>
-                        <label>Name</label>
+                        <label>Name: </label>
                         <input 
                         type="text"
                         name='name'
@@ -38,7 +38,7 @@ export default function GeneralInfo(){
                         />
                     </div>
                     <div>
-                        <label>Email</label>
+                        <label>Email: </label>
                         <input 
                         type="text"
                         name='email'
@@ -48,7 +48,7 @@ export default function GeneralInfo(){
                         />
                     </div>
                     <div>
-                        <label>Phone</label>
+                        <label>Phone: </label>
                         <input 
                         type="tel"
                         name='phone'
@@ -64,7 +64,7 @@ export default function GeneralInfo(){
                         <p><strong>Name: </strong>{formData.name}</p>
                         <p><strong>Email: </strong>{formData.email}</p>
                         <p><strong>Phone: </strong>{formData.phone}</p>
-                        <button onClick={handleEditing}>Edit</button>
+                        <button onClick={handleEditing} className='edit-btn'>Edit</button>
                     </div>
                 )
                 }

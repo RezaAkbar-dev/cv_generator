@@ -28,9 +28,9 @@ export default function Education(){
        <div className="education-info-class">
             <h2>Education</h2>
             {isEditing ? (
-                <form onSubmit={handleEditing}>
+                <form onSubmit={handleEditing} className="form-group">
                 <div>
-                    <label>School Name</label>
+                    <label>School Name: </label>
                     <input 
                         type="text" 
                         name="schoolName"
@@ -40,7 +40,7 @@ export default function Education(){
                     />
                 </div>
                 <div>
-                    <label>Title Of Study</label>
+                    <label>Title Of Study: </label>
                     <input 
                         type="text" 
                         name="titleOfStudy"
@@ -50,7 +50,7 @@ export default function Education(){
                     />
                 </div>
                 <div>
-                    <label>Date Start Study:</label>
+                    <label>Date Start Study: </label>
                     <input 
                         type="date" 
                         name="dateStart"
@@ -60,7 +60,7 @@ export default function Education(){
                     />
                 </div>
                 <div>
-                    <label>Date End Study:</label>
+                    <label>Date End Study: </label>
                     <input 
                         type="date" 
                         name="dateEnd"
@@ -78,7 +78,7 @@ export default function Education(){
                     <p><strong>Title Of Study: </strong>{formData.titleOfStudy}</p>
                     <p><strong>Date Start Study: </strong>{formData.dateStart}</p>
                     <p><strong>Date End Study: </strong>{formData.dateEnd}</p>
-                    <button onClick={handleEditing}>Edit</button>
+                    <button onClick={handleEditing} className="edit-btn">Edit</button>
                 </div>
             )}
        </div> 
