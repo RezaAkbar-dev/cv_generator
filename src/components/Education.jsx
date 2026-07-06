@@ -1,86 +1,52 @@
 import { useState } from "react";
 
-export default function Education(){
-    const [formData,setFormData] = useState({
-        schoolName:'',
-        titleOfStudy:'',
-        dateStart:'',
-        dateEnd:''
-    })
-
-    const [isEditing,setIsEditing] = useState(true)
+export default function Education({data, onUpdate}){
 
     function handleChange(e){
         const {name,value} = e.target;
-        
-        setFormData({
-            ...formData,
-            [name]:value
-        })
-    }
-
-    function handleEditing(e){
-        e.preventDefault();
-        setIsEditing(!isEditing)
+        onUpdate('education', name, value);
     }
 
     return (
        <div className="education-info-class">
-            <h2>Education</h2>
-            {isEditing ? (
-                <form onSubmit={handleEditing} className="form-group">
-                <div>
+            <h3>Education</h3>
+                <div className="form-group">
                     <label>School Name: </label>
                     <input 
                         type="text" 
                         name="schoolName"
-                        value={formData.schoolName}
+                        value={data.schoolName}
                         onChange={handleChange}
-                        required
                     />
                 </div>
-                <div>
+                <div className="form-group">
                     <label>Title Of Study: </label>
                     <input 
                         type="text" 
                         name="titleOfStudy"
-                        value={formData.titleOfStudy}
+                        value={data.titleOfStudy}
                         onChange={handleChange}
-                        required
                     />
                 </div>
-                <div>
+                <div className="form-group">
                     <label>Date Start Study: </label>
                     <input 
                         type="date" 
                         name="dateStart"
-                        value={formData.dateStart}
+                        value={data.dateStart}
                         onChange={handleChange}
-                        requireddsdsdsds
                     />
                 </div>
-                <div>
+                <div className="form-group">
                     <label>Date End Study: </label>
                     <input 
                         type="date" 
                         name="dateEnd"
-                        value={formData.dateEnd}
+                        value={data.dateEnd}
                         onChange={handleChange}
-                        min={formData.dateStart}
-                        required
+                        min={data.dateStart}
                     />
                 </div>
-                <button type="submit">Submit</button>
-            </form>
-            ) : (
-                <div>
-                    <p><strong>School Name: </strong>{formData.schoolName}</p>
-                    <p><strong>Title Of Study: </strong>{formData.titleOfStudy}</p>
-                    <p><strong>Date Start Study: </strong>{formData.dateStart}</p>
-                    <p><strong>Date End Study: </strong>{formData.dateEnd}</p>
-                    <button onClick={handleEditing} className="edit-btn">Edit</button>
-                </div>
-            )}
        </div> 
     )
 }

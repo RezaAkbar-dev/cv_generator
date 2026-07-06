@@ -6,8 +6,27 @@ import './styles/App.css'
 import GeneralInfo from './components/GeneralInfo'
 import Education from './components/Education'
 import Experience from './components/Experience'
+import CVPreview from './components/CVPreview'
 
 function App() {
+
+    const [cvData,setCvData] = useState({
+        general:{name:'', email:'', phone:''},
+        education:{schoolName:'', titleOfStudy:'', dateStart:'', dateEnd:''},
+        experience:{companyName:'', positionTitle:'', mainResponsibilities:'', dateFrom:'', dateUntil:''}
+    });
+
+    const [previewMode, setPreviewMode] = useState(false);
+
+    const updateSectionData = (section, field, value) => {
+        setCvData((prevData) => ({
+            ...prevData,
+            [section]:{
+                ...prevData[section],
+                [field]:value
+            }
+        }))
+    }
 
     const handlePrint = () => {
         window.print();
@@ -15,13 +34,23 @@ function App() {
 
     return (
         <div className='app-container'>
-            <header>
-                <h1>CV GENERATOR</h1>
-                <button onClick={handlePrint} className='print-btn'>Cetak / Simpan PDF</button>
-            </header>
-            <GeneralInfo />
-            <Education /> 
-            <Experience />
+            {/* Form Input */}
+            <div className='editor-panel'>
+                <h2>CV GENERATOR</h2>
+                <button onClick={() => setPreviewMode(!previewMode)}>
+                    {previewMode ? "Buka Editor": "Pratinjau Penuh"}
+                </button>
+                <button onClick={handlePrint}>Cetak PDF</button>
+
+                <hr />
+
+                <GeneralInfo data={cvData.general} onUpdate={updateSectionData} />
+                <Education data={cvData.education} onUpdate={updateSectionData} />
+                <Experience data={cvData.experience} onUpdate={updateSectionData} />
+            </div>
+            <div className='preview-panel'>
+                <CVPreview data={cvData} />
+            </div>
         </div>
     )
 }

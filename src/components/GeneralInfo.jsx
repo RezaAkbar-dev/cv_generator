@@ -1,73 +1,42 @@
 import { useState } from 'react'
 
-export default function GeneralInfo(){
-    const [formData,setFormData] = useState({
-        name:'',
-        email:'',
-        phone:''
-    })
+export default function GeneralInfo({data, onUpdate}){
 
-    const [isEditing,setIsEditing] = useState(true);
-
-    function handleChange(e){
+    function handleChange (e) {
         const {name,value} = e.target;
-
-        setFormData({
-            ...formData,
-            [name]:value
-        });
+        onUpdate('general', name, value);
     }
 
-    function handleEditing(e){
-        e.preventDefault();
-        setIsEditing(!isEditing);
-    }
         return (
-            <div className='general-info-class'>
-                <h2>General Information</h2>
-                {isEditing ? (
-                <form onSubmit={handleEditing} className='form-group'>
-                    <div>
+            <div className='form-section'>
+                <h3>General Information</h3>
+                    <div className='form-group'>
                         <label>Name: </label>
                         <input 
                         type="text"
                         name='name'
-                        value={formData.name}
+                        value={data.name}
                         onChange={handleChange}
-                        required
                         />
                     </div>
-                    <div>
+                    <div className='form-group'>
                         <label>Email: </label>
                         <input 
                         type="text"
                         name='email'
-                        value={formData.email}
+                        value={data.email}
                         onChange={handleChange}
-                        required 
                         />
                     </div>
-                    <div>
+                    <div className='form-group'>
                         <label>Phone: </label>
                         <input 
                         type="tel"
                         name='phone'
-                        value={formData.phone}
+                        value={data.phone}
                         onChange={handleChange}
-                        required 
                         />
                     </div>
-                    <button type="submit">Submit</button>
-                </form> 
-                ): (
-                    <div>
-                        <p><strong>Name: </strong>{formData.name}</p>
-                        <p><strong>Email: </strong>{formData.email}</p>
-                        <p><strong>Phone: </strong>{formData.phone}</p>
-                        <button onClick={handleEditing} className='edit-btn'>Edit</button>
-                    </div>
-                )
-                }
             </div>
         );
 }
